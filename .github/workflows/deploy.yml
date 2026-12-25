@@ -17,6 +17,15 @@ jobs:
         with:
           hugo-version: '0.158.0'
           extended: true
+      - name: Fetch chess.kt web app
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # newest release, pre-releases included
+          tag=$(gh release list -R krossovochkin/chess.kt --exclude-drafts --limit 1 --json tagName -q '.[0].tagName')
+          gh release download "$tag" -R krossovochkin/chess.kt -p chesskt-web.zip -D /tmp
+          mkdir -p static/applications/chess.kt
+          unzip -q /tmp/chesskt-web.zip -d static/applications/chess.kt
       - name: Deploy
         run: |
           chmod +x deploy.sh
