@@ -1,5 +1,5 @@
 baseUrl: "https://krossovochkin.com"
-languageCode: "en-us"
+locale: "en-us"
 
 title: "Vasya Drobushkov"
 theme: "krossovochkin"
@@ -57,7 +57,6 @@ footnoteReturnLinkContents: "↩"
 
 disableKinds:
   - taxonomy
-  - taxonomyTerm
 
 pygmentsCodeFences: true
 pygmentsUseClasses: true
